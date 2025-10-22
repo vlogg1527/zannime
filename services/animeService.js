@@ -3,7 +3,7 @@ import ky from 'ky';
 // Function to fetch all anime data
 export const fetchAllAnimeData = async () => {
   try {
-    const response = await ky.get(`${process.env.API_URL}/otakudesu/anime`).json();
+    const response = await ky.get(`${process.env.API_URL}/mock/anime`).json();
     return response.data.list.flatMap(item => item.animeList);
   } catch (error) {
     console.error('Error fetching all anime data:', error);
@@ -14,7 +14,7 @@ export const fetchAllAnimeData = async () => {
 // Function to fetch ongoing anime
 export const fetchOngoingAnime = async (page) => {
   try {
-    return await ky.get(`${process.env.API_URL}/otakudesu/ongoing?page=${page}`).json();
+    return await ky.get(`${process.env.API_URL}/mock/ongoing?page=${page}`).json();
   } catch (error) {
     console.error('Error fetching ongoing anime data:', error);
     return { data: [], pagination: {} };
